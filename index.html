@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos y Principios de Configuración de Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-bg: #f8f9fa;
+    --dark-bg: #2c3e50;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+}
+
+/* Navegación */
+.navbar {
+    background: var(--gradient-primary) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #fff !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--gradient-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,0 1000,1000"/></svg>');
+    background-size: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-icon {
+    font-size: 15rem;
+    color: rgba(255, 255, 255, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero-buttons .btn {
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.hero-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Secciones */
+section {
+    padding: 80px 0;
+}
+
+.section-header {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.section-divider {
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Cards */
+.content-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.topic-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.topic-header {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.topic-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.topic-header h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.topic-content {
+    padding: 2rem;
+}
+
+.topic-content h5 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.topic-content h5:first-child {
+    margin-top: 0;
+}
+
+/* Objetivos */
+.objective-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.objective-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.objective-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.objective-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.objectives-list {
+    list-style: none;
+    padding: 0;
+}
+
+.objectives-list li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 2rem;
+}
+
+.objectives-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+/* Feature Lists */
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.feature-list li i {
+    margin-right: 0.5rem;
+}
+
+/* Cluster Types */
+.cluster-type-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.cluster-type-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.cluster-type-card i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.cluster-type-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Processing Cards */
+.processing-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.processing-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.processing-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.processing-card h6 i {
+    margin-right: 0.5rem;
+    color: var(--secondary-color);
+}
+
+/* Tools Grid */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tool-item {
+    background: var(--light-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tool-item:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.tool-item i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.tool-item span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Methodology Cards */
+.methodology-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.methodology-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.methodology-card h6 i {
+    margin-right: 0.5rem;
+    color: var(--secondary-color);
+}
+
+/* Tools List */
+.tools-list {
+    margin-top: 1.5rem;
+}
+
+.tool-category h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.tool-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tool-category li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.tool-category li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+/* Impact Areas */
+.impact-areas {
+    margin-top: 2rem;
+}
+
+.impact-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.impact-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.impact-card i {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.impact-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Priority Matrix */
+.priority-matrix {
+    margin-top: 1.5rem;
+}
+
+.criteria-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.criteria-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.criteria-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.criteria-card li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.criteria-card li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+}
+
+/* Application Examples */
+.application-examples {
+    margin-top: 1.5rem;
+}
+
+.example-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.example-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.example-card h6 i {
+    margin-right: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.priority-high { color: var(--accent-color); font-weight: 600; }
+.priority-medium { color: var(--warning-color); font-weight: 600; }
+.priority-low { color: var(--secondary-color); font-weight: 600; }
+.priority-minimal { color: var(--text-light); font-weight: 600; }
+
+/* Metric Cards */
+.metric-card {
+    background: var(--light-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.metric-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.metric-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.metric-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Best Practices */
+.best-practices {
+    margin-top: 2rem;
+}
+
+.practice-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--light-bg);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.practice-item:hover {
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.practice-item i {
+    font-size: 2rem;
+    color: var(--success-color);
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+}
+
+.practice-item h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Phases Timeline */
+.phases-timeline {
+    margin-top: 2rem;
+}
+
+.phase-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.phase-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 39px;
+    top: 80px;
+    width: 2px;
+    height: 40px;
+    background: var(--secondary-color);
+}
+
+.phase-number {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-right: 2rem;
+    flex-shrink: 0;
+}
+
+.phase-content {
+    flex: 1;
+    padding-top: 1rem;
+}
+
+.phase-content h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Components Grid */
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.component-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.component-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.component-card i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.component-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Crisis Strategies */
+.crisis-strategies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.strategy-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.strategy-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.strategy-card i {
+    font-size: 2.5rem;
+    color: var(--warning-color);
+    margin-bottom: 1rem;
+}
+
+.strategy-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Communication Framework */
+.communication-framework {
+    margin-top: 2rem;
+}
+
+.comm-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.comm-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.comm-card h6 i {
+    margin-right: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.comm-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.comm-card li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.comm-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+}
+
+/* Test Types */
+.test-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.test-card {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.test-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.test-card i {
+    font-size: 2.5rem;
+    color: var(--success-color);
+    margin-bottom: 1rem;
+}
+
+.test-card h6 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Objectives List */
+.objectives-list {
+    margin-top: 2rem;
+}
+
+.objective-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--light-bg);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.objective-item:hover {
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.objective-item i {
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Comparison Cards */
+.comparison-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.comparison-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.comparison-card .table {
+    margin-bottom: 0;
+}
+
+.comparison-card .table th {
+    background: var(--light-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+}
+
+.comparison-card .table td {
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+
+/* References */
+.references-list {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.reference-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.reference-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.reference-item p {
+    margin: 0;
+    text-align: justify;
+}
+
+/* Footer */
+footer {
+    background: var(--dark-bg) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-icon {
+        font-size: 8rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .topic-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .topic-icon {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+    
+    .phase-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .phase-item::after {
+        display: none;
+    }
+    
+    .phase-number {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-card,
+.topic-card,
+.objective-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Scroll suave para navegación */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mejoras de accesibilidad */
+.btn:focus,
+.nav-link:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Estados hover mejorados */
+.topic-card:hover .topic-header {
+    background: var(--gradient-secondary);
+}
+
+.cluster-type-card:hover i,
+.impact-card:hover i,
+.component-card:hover i,
+.strategy-card:hover i,
+.test-card:hover i {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+    </style>
+    <script>// Configuración y funcionalidades de la landing page
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Smooth scrolling para enlaces de navegación
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                const offsetTop = targetSection.offsetTop - 80; // Ajuste para navbar fija
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Navbar transparente al hacer scroll
+    const navbar = document.querySelector('.navbar');
+    let lastScrollTop = 0;
+    
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollTop > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        
+        // Ocultar/mostrar navbar al hacer scroll
+        if (scrollTop > lastScrollTop && scrollTop > 200) {
+            navbar.style.transform = 'translateY(-100%)';
+        } else {
+            navbar.style.transform = 'translateY(0)';
+        }
+        
+        lastScrollTop = scrollTop;
+    });
+
+    // Animaciones al hacer scroll (Intersection Observer)
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, observerOptions);
+
+    // Observar elementos para animación
+    const animateElements = document.querySelectorAll('.topic-card, .objective-card, .content-card, .comparison-card');
+    animateElements.forEach(el => {
+        observer.observe(el);
+    });
+
+    // Contador animado para métricas (si se agregan números)
+    function animateCounter(element, target, duration = 2000) {
+        let start = 0;
+        const increment = target / (duration / 16);
+        
+        const timer = setInterval(() => {
+            start += increment;
+            element.textContent = Math.floor(start);
+            
+            if (start >= target) {
+                element.textContent = target;
+                clearInterval(timer);
+            }
+        }, 16);
+    }
+
+    // Efecto parallax sutil para el hero
+    const hero = document.querySelector('.hero-section');
+    const heroIcon = document.querySelector('.hero-icon');
+    
+    if (hero && heroIcon) {
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            if (scrolled < hero.offsetHeight) {
+                heroIcon.style.transform = `translateY(${rate}px)`;
+            }
+        });
+    }
+
+    // Tooltip para herramientas y tecnologías
+    const toolItems = document.querySelectorAll('.tool-item');
+    toolItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.05)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Funcionalidad de búsqueda rápida (opcional)
+    function createSearchFunctionality() {
+        const searchInput = document.createElement('input');
+        searchInput.type = 'text';
+        searchInput.placeholder = 'Buscar en el contenido...';
+        searchInput.className = 'form-control search-input';
+        searchInput.style.display = 'none';
+        
+        // Agregar al navbar
+        const navbarNav = document.querySelector('.navbar-nav');
+        if (navbarNav) {
+            const searchLi = document.createElement('li');
+            searchLi.className = 'nav-item';
+            searchLi.appendChild(searchInput);
+            navbarNav.appendChild(searchLi);
+        }
+        
+        // Funcionalidad de búsqueda
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const sections = document.querySelectorAll('.topic-content, .content-card');
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                const parent = section.closest('.topic-section, section');
+                
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    parent.style.display = 'block';
+                } else {
+                    parent.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // Modo oscuro toggle (opcional)
+    function createDarkModeToggle() {
+        const darkModeToggle = document.createElement('button');
+        darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        darkModeToggle.className = 'btn btn-outline-light btn-sm dark-mode-toggle';
+        darkModeToggle.style.position = 'fixed';
+        darkModeToggle.style.bottom = '20px';
+        darkModeToggle.style.right = '20px';
+        darkModeToggle.style.zIndex = '1000';
+        darkModeToggle.style.borderRadius = '50%';
+        darkModeToggle.style.width = '50px';
+        darkModeToggle.style.height = '50px';
+        
+        document.body.appendChild(darkModeToggle);
+        
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const icon = this.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+        
+        // Cargar preferencia guardada
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').className = 'fas fa-sun';
+        }
+    }
+
+    // Progress bar de lectura
+    function createReadingProgress() {
+        const progressBar = document.createElement('div');
+        progressBar.className = 'reading-progress';
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        `;
+        
+        document.body.appendChild(progressBar);
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            progressBar.style.width = scrollPercent + '%';
+        });
+    }
+
+    // Botón de volver arriba
+    function createBackToTopButton() {
+        const backToTop = document.createElement('button');
+        backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        backToTop.className = 'btn btn-primary back-to-top';
+        backToTop.style.cssText = `
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        `;
+        
+        document.body.appendChild(backToTop);
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // Lazy loading para imágenes (si se agregan)
+    function lazyLoadImages() {
+        const images = document.querySelectorAll('img[data-src]');
+        
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.remove('lazy');
+                    observer.unobserve(img);
+                }
+            });
+        });
+        
+        images.forEach(img => imageObserver.observe(img));
+    }
+
+    // Inicializar funcionalidades opcionales
+    createReadingProgress();
+    createBackToTopButton();
+    // createDarkModeToggle(); // Descomenta si quieres modo oscuro
+    // createSearchFunctionality(); // Descomenta si quieres búsqueda
+    lazyLoadImages();
+
+    // Mejorar accesibilidad con navegación por teclado
+    document.addEventListener('keydown', function(e) {
+        // Navegación con teclas de flecha
+        if (e.altKey) {
+            const sections = Array.from(document.querySelectorAll('section[id]'));
+            const currentSection = sections.find(section => {
+                const rect = section.getBoundingClientRect();
+                return rect.top <= 100 && rect.bottom > 100;
+            });
+            
+            if (currentSection) {
+                const currentIndex = sections.indexOf(currentSection);
+                let targetIndex;
+                
+                if (e.key === 'ArrowDown' && currentIndex < sections.length - 1) {
+                    targetIndex = currentIndex + 1;
+                } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+                    targetIndex = currentIndex - 1;
+                }
+                
+                if (targetIndex !== undefined) {
+                    sections[targetIndex].scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        }
+    });
+
+    // Animación de escritura para el título principal
+    function typeWriter(element, text, speed = 100) {
+        let i = 0;
+        element.innerHTML = '';
+        
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        
+        type();
+    }
+
+    // Aplicar efecto de escritura al título del hero (opcional)
+    const heroTitle = document.querySelector('.hero-content h1');
+    if (heroTitle) {
+        const originalText = heroTitle.textContent;
+        // typeWriter(heroTitle, originalText, 50); // Descomenta para activar
+    }
+
+    // Estadísticas en tiempo real (simuladas)
+    function updateStats() {
+        const statElements = document.querySelectorAll('.stat-number');
+        statElements.forEach(stat => {
+            const target = parseInt(stat.dataset.target);
+            if (target) {
+                animateCounter(stat, target);
+            }
+        });
+    }
+
+    // Validación de formularios (si se agregan)
+    function validateForms() {
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const inputs = form.querySelectorAll('input[required], textarea[required]');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.classList.add('is-invalid');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('is-invalid');
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    }
+
+    // Inicializar validaciones
+    validateForms();
+
+    console.log('Landing page de Configuración de Servicios cargada correctamente');
+});
+
+// Estilos CSS adicionales para las funcionalidades de JavaScript
+const additionalStyles = `
+    .animate-in {
+        animation: slideInUp 0.6s ease-out forwards;
+    }
+    
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .navbar.scrolled {
+        background: rgba(44, 62, 80, 0.95) !important;
+        backdrop-filter: blur(10px);
+    }
+    
+    .dark-mode {
+        background-color: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .dark-mode .content-card,
+    .dark-mode .topic-card,
+    .dark-mode .objective-card {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    .dark-mode .topic-header {
+        background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+    }
+    
+    .back-to-top {
+        transition: all 0.3s ease;
+    }
+    
+    .back-to-top:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    
+    .lazy {
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    
+    .lazy.loaded {
+        opacity: 1;
+    }
+    
+    .search-input {
+        max-width: 200px;
+        margin-left: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .search-input {
+            margin-left: 0;
+            margin-top: 1rem;
+        }
+    }
+`;
+
+// Inyectar estilos adicionales
+const styleSheet = document.createElement('style');
+styleSheet.textContent = additionalStyles;
+document.head.appendChild(styleSheet);
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#hero">
+                <i class="fas fa-server me-2"></i>Configuración de Servicios
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#introduccion">Introducción</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#objetivos">Objetivos</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Desarrollo
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#clusters">Clústeres</a></li>
+                            <li><a class="dropdown-item" href="#analisis-riesgo">Análisis de Riesgo</a></li>
+                            <li><a class="dropdown-item" href="#analisis-impacto">Análisis de Impacto</a></li>
+                            <li><a class="dropdown-item" href="#gestion-prioridad">Gestión de Prioridad</a></li>
+                            <li><a class="dropdown-item" href="#recuperacion-desastres">Recuperación de Desastres</a></li>
+                            <li><a class="dropdown-item" href="#continuidad-negocio">Continuidad del Negocio</a></li>
+                            <li><a class="dropdown-item" href="#gestion-crisis">Gestión de Crisis</a></li>
+                            <li><a class="dropdown-item" href="#pruebas-operacion">Pruebas de Operación</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#ventajas-desventajas">Comparativo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#referencias">Referencias</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold text-white mb-4">
+                            Conceptos y Principios de Configuración de Servicios
+                        </h1>
+                        <p class="lead text-white-50 mb-4">
+                            Explorando las mejores prácticas en clusterización, análisis de riesgos, 
+                            continuidad del negocio y recuperación de desastres en entornos empresariales modernos.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#introduccion" class="btn btn-light btn-lg me-3">
+                                <i class="fas fa-play me-2"></i>Comenzar
+                            </a>
+                            <a href="#desarrollo" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-book me-2"></i>Ver Contenido
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <i class="fas fa-network-wired hero-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">Introducción</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="content-card">
+                        <p class="lead">
+                            En el entorno empresarial actual, la configuración adecuada de servicios es fundamental 
+                            para garantizar la disponibilidad, escalabilidad y continuidad de las operaciones de TI. 
+                            La implementación de arquitecturas robustas como clústeres, junto con estrategias 
+                            integrales de gestión de riesgos y recuperación de desastres, constituye la base 
+                            para mantener servicios críticos funcionando de manera óptima.
+                        </p>
+                        <p>
+                            La configuración de servicios abarca desde la implementación de tecnologías de 
+                            clusterización hasta el desarrollo de planes de continuidad del negocio, pasando 
+                            por análisis de riesgos e impacto, gestión de prioridades y estrategias de 
+                            recuperación ante desastres. Cada uno de estos componentes juega un papel crucial 
+                            en la construcción de una infraestructura de TI resiliente y confiable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivos -->
+    <section id="objetivos" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Objetivos</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h4>Objetivo General</h4>
+                        <p>
+                            Analizar y comprender los conceptos fundamentales de configuración de servicios, 
+                            incluyendo tecnologías de clusterización, gestión de riesgos, continuidad del 
+                            negocio y recuperación de desastres para su aplicación en entornos empresariales.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4>Objetivos Específicos</h4>
+                        <ul class="objectives-list">
+                            <li>Identificar tipos de clústeres y sus características principales</li>
+                            <li>Analizar metodologías de evaluación de riesgos e impacto</li>
+                            <li>Comprender estrategias de gestión de prioridades en TI</li>
+                            <li>Evaluar métricas RPO y RTO en recuperación de desastres</li>
+                            <li>Diseñar planes de continuidad del negocio efectivos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desarrollo Temático -->
+    <section id="desarrollo" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Desarrollo Temático</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Clústeres -->
+            <div id="clusters" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-sitemap topic-icon"></i>
+                                <h3>Clústeres</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Definición</h5>
+                                <p>
+                                    Un clúster es un conjunto de computadoras interconectadas que trabajan 
+                                    juntas como un sistema unificado para proporcionar alta disponibilidad, 
+                                    escalabilidad y rendimiento mejorado.
+                                </p>
+                                
+                                <h5>Características Principales</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul class="feature-list">
+                                            <li><i class="fas fa-check text-success"></i> Alta disponibilidad</li>
+                                            <li><i class="fas fa-check text-success"></i> Escalabilidad horizontal</li>
+                                            <li><i class="fas fa-check text-success"></i> Balanceador de carga</li>
+                                            <li><i class="fas fa-check text-success"></i> Tolerancia a fallos</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="feature-list">
+                                            <li><i class="fas fa-check text-success"></i> Gestión centralizada</li>
+                                            <li><i class="fas fa-check text-success"></i> Recursos compartidos</li>
+                                            <li><i class="fas fa-check text-success"></i> Redundancia</li>
+                                            <li><i class="fas fa-check text-success"></i> Monitoreo continuo</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <h5>Tipos de Clústeres</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="cluster-type-card">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <h6>Alta Disponibilidad (HA)</h6>
+                                            <p>Minimiza el tiempo de inactividad mediante redundancia y failover automático.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="cluster-type-card">
+                                            <i class="fas fa-balance-scale"></i>
+                                            <h6>Balanceador de Carga</h6>
+                                            <p>Distribuye la carga de trabajo entre múltiples servidores para optimizar recursos.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="cluster-type-card">
+                                            <i class="fas fa-calculator"></i>
+                                            <h6>Alto Rendimiento (HPC)</h6>
+                                            <p>Combina poder de procesamiento para tareas computacionalmente intensivas.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Tipos de Procesamiento</h5>
+                                <div class="processing-types">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="processing-card">
+                                                <h6><i class="fas fa-arrows-alt-h"></i> Procesamiento Paralelo</h6>
+                                                <p>División de tareas en subtareas que se ejecutan simultáneamente en diferentes nodos.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="processing-card">
+                                                <h6><i class="fas fa-share-alt"></i> Procesamiento Distribuido</h6>
+                                                <p>Distribución de componentes de aplicación a través de múltiples sistemas conectados en red.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Herramientas y Tecnologías</h5>
+                                <div class="tools-grid">
+                                    <div class="tool-item">
+                                        <i class="fab fa-docker"></i>
+                                        <span>Docker Swarm</span>
+                                    </div>
+                                    <div class="tool-item">
+                                        <i class="fas fa-dharmachakra"></i>
+                                        <span>Kubernetes</span>
+                                    </div>
+                                    <div class="tool-item">
+                                        <i class="fas fa-server"></i>
+                                        <span>Apache Hadoop</span>
+                                    </div>
+                                    <div class="tool-item">
+                                        <i class="fas fa-database"></i>
+                                        <span>MySQL Cluster</span>
+                                    </div>
+                                    <div class="tool-item">
+                                        <i class="fas fa-cloud"></i>
+                                        <span>VMware vSphere</span>
+                                    </div>
+                                    <div class="tool-item">
+                                        <i class="fab fa-microsoft"></i>
+                                        <span>Windows Failover</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análisis de Riesgo -->
+            <div id="analisis-riesgo" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-exclamation-triangle topic-icon"></i>
+                                <h3>Análisis de Riesgo</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Propósito</h5>
+                                <p>
+                                    El análisis de riesgo identifica, evalúa y prioriza amenazas potenciales 
+                                    que pueden afectar la operación de servicios de TI, permitiendo la 
+                                    implementación de medidas preventivas y correctivas apropiadas.
+                                </p>
+
+                                <h5>Metodologías</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="methodology-card">
+                                            <h6><i class="fas fa-chart-line"></i> Análisis Cuantitativo</h6>
+                                            <ul>
+                                                <li>Valor Esperado Anual (ALE)</li>
+                                                <li>Análisis de Monte Carlo</li>
+                                                <li>Métricas financieras de impacto</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="methodology-card">
+                                            <h6><i class="fas fa-list-alt"></i> Análisis Cualitativo</h6>
+                                            <ul>
+                                                <li>Matrices de probabilidad/impacto</li>
+                                                <li>Escalas descriptivas</li>
+                                                <li>Evaluación por expertos</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Herramientas</h5>
+                                <div class="tools-list">
+                                    <div class="tool-category">
+                                        <h6>Herramientas de Evaluación</h6>
+                                        <ul>
+                                            <li>NIST Risk Management Framework</li>
+                                            <li>ISO 27005 Risk Management</li>
+                                            <li>OCTAVE (Operationally Critical Threat)</li>
+                                            <li>FAIR (Factor Analysis of Information Risk)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análisis de Impacto -->
+            <div id="analisis-impacto" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-impact topic-icon"></i>
+                                <h3>Análisis de Impacto</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Importancia en Continuidad de Negocio</h5>
+                                <p>
+                                    El análisis de impacto al negocio (BIA) evalúa las consecuencias potenciales 
+                                    de interrupciones en procesos críticos, identificando recursos esenciales 
+                                    y estableciendo prioridades de recuperación.
+                                </p>
+
+                                <div class="impact-areas">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="impact-card">
+                                                <i class="fas fa-dollar-sign"></i>
+                                                <h6>Impacto Financiero</h6>
+                                                <p>Pérdidas directas e indirectas</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="impact-card">
+                                                <i class="fas fa-users"></i>
+                                                <h6>Impacto Operacional</h6>
+                                                <p>Interrupción de procesos</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="impact-card">
+                                                <i class="fas fa-gavel"></i>
+                                                <h6>Impacto Legal</h6>
+                                                <p>Cumplimiento regulatorio</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="impact-card">
+                                                <i class="fas fa-heart"></i>
+                                                <h6>Impacto Reputacional</h6>
+                                                <p>Imagen corporativa</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestión de Prioridad -->
+            <div id="gestion-prioridad" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-sort-amount-up topic-icon"></i>
+                                <h3>Gestión de Prioridad</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Criterios de Priorización</h5>
+                                <div class="priority-matrix">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="criteria-card">
+                                                <h6>Criterios Técnicos</h6>
+                                                <ul>
+                                                    <li>Criticidad del sistema</li>
+                                                    <li>Dependencias tecnológicas</li>
+                                                    <li>Complejidad de recuperación</li>
+                                                    <li>Tiempo de recuperación objetivo</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="criteria-card">
+                                                <h6>Criterios de Negocio</h6>
+                                                <ul>
+                                                    <li>Impacto en ingresos</li>
+                                                    <li>Afectación a clientes</li>
+                                                    <li>Requisitos regulatorios</li>
+                                                    <li>Imagen corporativa</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Aplicación en Entornos de TI</h5>
+                                <div class="application-examples">
+                                    <div class="example-card">
+                                        <h6><i class="fas fa-layer-group"></i> Clasificación por Niveles</h6>
+                                        <ul>
+                                            <li><span class="priority-high">Crítico:</span> Sistemas core del negocio</li>
+                                            <li><span class="priority-medium">Alto:</span> Sistemas de soporte importantes</li>
+                                            <li><span class="priority-low">Medio:</span> Sistemas administrativos</li>
+                                            <li><span class="priority-minimal">Bajo:</span> Sistemas no esenciales</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recuperación de Desastres -->
+            <div id="recuperacion-desastres" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-undo topic-icon"></i>
+                                <h3>Recuperación de Desastres (RPO y RTO)</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Definiciones</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="metric-card">
+                                            <div class="metric-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <h6>RTO (Recovery Time Objective)</h6>
+                                            <p>
+                                                Tiempo máximo aceptable para restaurar un sistema 
+                                                después de una interrupción.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="metric-card">
+                                            <div class="metric-icon">
+                                                <i class="fas fa-database"></i>
+                                            </div>
+                                            <h6>RPO (Recovery Point Objective)</h6>
+                                            <p>
+                                                Cantidad máxima de datos que se puede perder 
+                                                durante una interrupción.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Métricas y Buenas Prácticas</h5>
+                                <div class="best-practices">
+                                    <div class="practice-item">
+                                        <i class="fas fa-backup"></i>
+                                        <div>
+                                            <h6>Respaldos Regulares</h6>
+                                            <p>Implementar estrategias de backup automatizadas y verificadas</p>
+                                        </div>
+                                    </div>
+                                    <div class="practice-item">
+                                        <i class="fas fa-sync-alt"></i>
+                                        <div>
+                                            <h6>Replicación de Datos</h6>
+                                            <p>Mantener copias sincronizadas en ubicaciones geográficamente separadas</p>
+                                        </div>
+                                    </div>
+                                    <div class="practice-item">
+                                        <i class="fas fa-vial"></i>
+                                        <div>
+                                            <h6>Pruebas Regulares</h6>
+                                            <p>Validar periódicamente los procedimientos de recuperación</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planes de Continuidad del Negocio -->
+            <div id="continuidad-negocio" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-business-time topic-icon"></i>
+                                <h3>Planes de Continuidad del Negocio</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Fases del Plan</h5>
+                                <div class="phases-timeline">
+                                    <div class="phase-item">
+                                        <div class="phase-number">1</div>
+                                        <div class="phase-content">
+                                            <h6>Análisis y Evaluación</h6>
+                                            <p>Identificación de procesos críticos y análisis de riesgos</p>
+                                        </div>
+                                    </div>
+                                    <div class="phase-item">
+                                        <div class="phase-number">2</div>
+                                        <div class="phase-content">
+                                            <h6>Desarrollo de Estrategias</h6>
+                                            <p>Definición de procedimientos de respuesta y recuperación</p>
+                                        </div>
+                                    </div>
+                                    <div class="phase-item">
+                                        <div class="phase-number">3</div>
+                                        <div class="phase-content">
+                                            <h6>Implementación</h6>
+                                            <p>Despliegue de medidas preventivas y correctivas</p>
+                                        </div>
+                                    </div>
+                                    <div class="phase-item">
+                                        <div class="phase-number">4</div>
+                                        <div class="phase-content">
+                                            <h6>Pruebas y Mantenimiento</h6>
+                                            <p>Validación continua y actualización del plan</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Componentes Principales</h5>
+                                <div class="components-grid">
+                                    <div class="component-card">
+                                        <i class="fas fa-users-cog"></i>
+                                        <h6>Equipo de Respuesta</h6>
+                                        <p>Roles y responsabilidades definidos</p>
+                                    </div>
+                                    <div class="component-card">
+                                        <i class="fas fa-phone-alt"></i>
+                                        <h6>Comunicaciones</h6>
+                                        <p>Canales de comunicación de emergencia</p>
+                                    </div>
+                                    <div class="component-card">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                        <h6>Sitios Alternativos</h6>
+                                        <p>Ubicaciones de respaldo operativas</p>
+                                    </div>
+                                    <div class="component-card">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        <h6>Procedimientos</h6>
+                                        <p>Pasos detallados de recuperación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestión de Crisis -->
+            <div id="gestion-crisis" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-exclamation-circle topic-icon"></i>
+                                <h3>Gestión de Crisis</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Estrategias de Gestión</h5>
+                                <div class="crisis-strategies">
+                                    <div class="strategy-card">
+                                        <i class="fas fa-search"></i>
+                                        <h6>Detección Temprana</h6>
+                                        <p>Sistemas de monitoreo y alertas proactivas</p>
+                                    </div>
+                                    <div class="strategy-card">
+                                        <i class="fas fa-bolt"></i>
+                                        <h6>Respuesta Rápida</h6>
+                                        <p>Activación inmediata de protocolos de emergencia</p>
+                                    </div>
+                                    <div class="strategy-card">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <h6>Contención</h6>
+                                        <p>Limitación del alcance e impacto del incidente</p>
+                                    </div>
+                                </div>
+
+                                <h5>Comunicación y Control</h5>
+                                <div class="communication-framework">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="comm-card">
+                                                <h6><i class="fas fa-bullhorn"></i> Comunicación Interna</h6>
+                                                <ul>
+                                                    <li>Notificación al equipo de crisis</li>
+                                                    <li>Actualizaciones regulares</li>
+                                                    <li>Coordinación entre departamentos</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="comm-card">
+                                                <h6><i class="fas fa-broadcast-tower"></i> Comunicación Externa</h6>
+                                                <ul>
+                                                    <li>Notificación a clientes</li>
+                                                    <li>Comunicados de prensa</li>
+                                                    <li>Coordinación con autoridades</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pruebas de Operación -->
+            <div id="pruebas-operacion" class="topic-section mb-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="topic-card">
+                            <div class="topic-header">
+                                <i class="fas fa-vial topic-icon"></i>
+                                <h3>Pruebas de Operación</h3>
+                            </div>
+                            <div class="topic-content">
+                                <h5>Tipos de Pruebas</h5>
+                                <div class="test-types">
+                                    <div class="test-card">
+                                        <i class="fas fa-desktop"></i>
+                                        <h6>Pruebas de Escritorio</h6>
+                                        <p>Revisión teórica de procedimientos sin ejecutar sistemas</p>
+                                    </div>
+                                    <div class="test-card">
+                                        <i class="fas fa-walking"></i>
+                                        <h6>Pruebas de Simulacro</h6>
+                                        <p>Ejecución de procedimientos en entorno controlado</p>
+                                    </div>
+                                    <div class="test-card">
+                                        <i class="fas fa-fire"></i>
+                                        <h6>Pruebas de Interrupción</h6>
+                                        <p>Simulación real de fallas en sistemas productivos</p>
+                                    </div>
+                                </div>
+
+                                <h5>Objetivos de las Pruebas</h5>
+                                <div class="objectives-list">
+                                    <div class="objective-item">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span>Validar la efectividad de los planes de recuperación</span>
+                                    </div>
+                                    <div class="objective-item">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span>Identificar gaps y áreas de mejora</span>
+                                    </div>
+                                    <div class="objective-item">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span>Entrenar al personal en procedimientos de emergencia</span>
+                                    </div>
+                                    <div class="objective-item">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span>Verificar tiempos de recuperación (RTO/RPO)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventajas y Desventajas -->
+    <section id="ventajas-desventajas" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Análisis Comparativo</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-sitemap me-2"></i>Arquitecturas de Clústeres</h4>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Aspecto</th>
+                                    <th>Ventajas</th>
+                                    <th>Desventajas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Alta Disponibilidad</strong></td>
+                                    <td>Redundancia automática, failover transparente</td>
+                                    <td>Mayor complejidad, costos adicionales</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Balanceador de Carga</strong></td>
+                                    <td>Distribución eficiente, escalabilidad</td>
+                                    <td>Punto único de falla en balanceador</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Alto Rendimiento</strong></td>
+                                    <td>Procesamiento paralelo, mayor throughput</td>
+                                    <td>Complejidad de programación, sincronización</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-shield-alt me-2"></i>Estrategias de Continuidad</h4>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Estrategia</th>
+                                    <th>Ventajas</th>
+                                    <th>Desventajas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hot Site</strong></td>
+                                    <td>Recuperación inmediata, RTO mínimo</td>
+                                    <td>Costo elevado, mantenimiento constante</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Warm Site</strong></td>
+                                    <td>Balance costo-tiempo, flexibilidad</td>
+                                    <td>Tiempo de recuperación moderado</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Cold Site</strong></td>
+                                    <td>Costo mínimo, infraestructura básica</td>
+                                    <td>RTO elevado, configuración manual</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusiones -->
+    <section id="conclusiones" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="section-header text-center mb-5">
+                        <h2 class="section-title">Conclusiones</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="content-card">
+                        <p class="lead">
+                            La implementación correcta de estrategias de configuración de servicios es fundamental 
+                            para garantizar la continuidad operacional y la resiliencia de las organizaciones 
+                            modernas. Los clústeres proporcionan la base tecnológica para alta disponibilidad 
+                            y escalabilidad, mientras que los análisis de riesgo e impacto permiten tomar 
+                            decisiones informadas sobre inversiones en infraestructura.
+                        </p>
+                        <p>
+                            La gestión efectiva de prioridades, combinada con métricas claras como RPO y RTO, 
+                            facilita la asignación óptima de recursos y la definición de objetivos realistas 
+                            de recuperación. Los planes de continuidad del negocio y gestión de crisis 
+                            proporcionan el marco organizacional necesario para responder de manera coordinada 
+                            ante incidentes.
+                        </p>
+                        <p>
+                            Finalmente, las pruebas regulares de operación son esenciales para validar la 
+                            efectividad de todas estas estrategias, identificar áreas de mejora y mantener 
+                            al personal preparado para situaciones de emergencia. La integración holística 
+                            de estos componentes resulta en una infraestructura de TI robusta, confiable 
+                            y preparada para enfrentar los desafíos del entorno empresarial actual.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referencias -->
+    <section id="referencias" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Referencias Bibliográficas</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="references-list">
+                        <div class="reference-item">
+                            <p>
+                                Buyya, R., Broberg, J., & Goscinski, A. (2024). <em>Cloud Computing: Principles and Paradigms</em> (3rd ed.). 
+                                John Wiley & Sons.
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                NIST. (2024). <em>Framework for Improving Critical Infrastructure Cybersecurity</em> (Version 2.0). 
+                                National Institute of Standards and Technology. 
+                                https://www.nist.gov/cyberframework
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                ISO/IEC 27031:2023. <em>Information technology — Security techniques — Guidelines for information and 
+                                communication technology readiness for business continuity</em>. International Organization for Standardization.
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                Snedaker, S., & Rima, C. (2024). <em>Business Continuity and Disaster Recovery Planning for IT Professionals</em> 
+                                (4th ed.). Syngress.
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                Kubernetes Documentation. (2024). <em>Concepts</em>. The Linux Foundation. 
+                                https://kubernetes.io/docs/concepts/
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                VMware. (2024). <em>vSphere High Availability</em>. VMware, Inc. 
+                                https://docs.vmware.com/en/VMware-vSphere/
+                            </p>
+                        </div>
+                        <div class="reference-item">
+                            <p>
+                                ITIL Foundation. (2024). <em>ITIL 4 Foundation: IT Service Management</em>. Axelos Global Best Practice.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>© 2025 Conceptos y Principios de Configuración de Servicios</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>Andres Giovanny Vasco</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script2.js"></script>
+</body>
+</html>
